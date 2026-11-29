@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="面向办公场景的端云协同 AI Agent 助手，通过 MCP、Skill 与定时任务，将自然语言需求转化为可复用的办公工作流。">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>AI Agent 工作助手 · 产品介绍</title>
+  <style>
+    :root { --paper:#f6f7f3; --white:#fff; --ink:#192d27; --muted:#62736c; --line:#dce3dc; --green:#176b50; --lime:#dbefb4; --dark:#172e25; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased; line-height:1.75; }
+    a { color:inherit; text-decoration:none; }
+    a:focus-visible { outline:3px solid var(--green); outline-offset:5px; }
+    .wrap { width:min(1120px,calc(100% - 64px)); margin-inline:auto; }
+    .header { border-bottom:1px solid var(--line); }
+    .header-inner { min-height:84px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:11px; font-size:17px; font-weight:750; letter-spacing:-.4px; }
+    .brand-mark { width:31px; height:31px; display:grid; grid-template-columns:repeat(2,8px); grid-template-rows:repeat(2,8px); align-content:center; justify-content:center; gap:3px; background:var(--green); border-radius:9px; }
+    .brand-mark i { background:var(--lime); border-radius:2px; }
+    .brand-mark i:last-child { opacity:.45; }
+    nav { display:flex; gap:28px; font-size:13px; color:var(--muted); }
+    nav a:hover { color:var(--green); }
+    .hero { padding:91px 0 76px; display:grid; grid-template-columns:1.08fr .92fr; gap:64px; align-items:center; }
+    .eyebrow { display:flex; align-items:center; gap:10px; color:var(--green); font-size:11px; font-weight:750; letter-spacing:1.5px; }
+    .eyebrow::before { content:""; width:22px; height:2px; background:currentColor; }
+    h1,h2,h3,p { margin:0; }
+    h1 { margin-top:25px; font-size:clamp(36px,4.5vw,56px); line-height:1.32; letter-spacing:-2.5px; font-weight:800; }
+    h1 span { color:var(--green); }
+    .hero-copy { margin-top:25px; max-width:505px; color:var(--muted); font-size:15px; line-height:1.95; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:13px; margin-top:32px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:14px; min-height:47px; padding:10px 21px; border:1px solid var(--line); border-radius:7px; font-size:13px; font-weight:650; background:transparent; }
+    .button.primary { background:var(--green); color:#fff; border-color:var(--green); }
+    .button:hover { transform:translateY(-1px); }
+    .scope { margin-top:23px; color:var(--muted); font-size:11px; }
+    .task-card { background:var(--white); border:1px solid var(--line); border-radius:18px; padding:27px; box-shadow:0 19px 50px #173c2a0a; min-width:0; }
+    .task-header { display:flex; justify-content:space-between; align-items:center; padding-bottom:20px; border-bottom:1px solid #edf0e9; gap:12px; }
+    .task-title { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:750; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#75a16a; }
+    .badge { font-size:10px; color:var(--green); background:#ecf4e7; border:1px solid #dbe8d1; border-radius:5px; padding:2px 8px; white-space:nowrap; }
+    .task-question { margin:20px 0; padding:14px 16px; border-radius:9px; background:var(--paper); color:#405a4e; font-size:13px; line-height:1.8; }
+    .task-steps { list-style:none; padding:0; margin:0; display:grid; gap:18px; }
+    .task-step { display:grid; grid-template-columns:29px 1fr; gap:12px; align-items:start; }
+    .step-mark { display:grid; place-items:center; width:27px; height:27px; border:1px solid #dfe7d9; background:#f5f8ef; color:var(--green); border-radius:50%; font-size:10px; font-weight:750; }
+    .task-step strong { display:block; font-size:12px; font-weight:700; }
+    .task-step small { display:block; margin-top:1px; color:var(--muted); font-size:11px; line-height:1.65; }
+    .task-bottom { margin-top:22px; padding-top:17px; border-top:1px solid #edf0e9; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:10px; color:var(--muted); }
+    .output-tag { padding:3px 8px; background:#f0f4ec; color:#4f694c; border-radius:4px; }
+    .pillars { padding:25px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); display:grid; grid-template-columns:repeat(4,1fr); }
+    .pillar { display:flex; align-items:center; justify-content:center; gap:11px; border-right:1px solid var(--line); font-size:12px; font-weight:650; }
+    .pillar:last-child { border-right:0; }
+    .pillar span { color:#8a9b8c; font-size:10px; font-variant-numeric:tabular-nums; }
+    section { padding:91px 0; }
+    .scale { padding:38px 0 0; }
+    .scale-heading { display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-bottom:15px; }
+    .scale-heading h2 { font-size:15px; letter-spacing:0; }
+    .scale-date { color:var(--muted); font-size:10px; }
+    .scale-grid { display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--line); border-radius:12px; background:var(--white); }
+    .scale-card { padding:23px 27px; border-right:1px solid var(--line); }
+    .scale-card:last-child { border-right:0; }
+    .scale-number { color:var(--green); font-size:36px; font-weight:750; line-height:1.25; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
+    .scale-label { color:var(--muted); font-size:11px; margin-top:8px; }
+    .scale-note { color:var(--muted); font-size:10px; line-height:1.85; margin-top:11px; }
+    .section-top { display:flex; align-items:flex-end; justify-content:space-between; gap:32px; margin-bottom:34px; }
+    .section-index { font-size:11px; color:var(--green); letter-spacing:1.2px; font-weight:700; margin-bottom:14px; }
+    h2 { font-size:30px; letter-spacing:-1px; line-height:1.45; font-weight:750; }
+    .section-intro { color:var(--muted); font-size:13px; max-width:350px; line-height:1.9; }
+    .feature-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:17px; }
+    .feature-card { padding:27px 22px 25px; background:#fff; border:1px solid var(--line); border-radius:12px; }
+    .icon { width:38px; height:38px; display:grid; place-items:center; border-radius:10px; background:#edf4e7; color:var(--green); margin-bottom:23px; }
+    .icon svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; }
+    h3 { font-size:16px; font-weight:750; line-height:1.5; }
+    .feature-card p { margin-top:12px; color:var(--muted); font-size:12px; line-height:1.95; }
+    .capabilities { background:var(--dark); color:#f2f7ee; padding:69px 0 65px; }
+    .capabilities .section-index { color:var(--lime); }
+    .capabilities .section-intro { color:#a5bbae; }
+    .capability-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:30px; padding-top:14px; }
+    .capability { border-top:1px solid #4d6457; padding-top:20px; }
+    .capability-label { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:9px; }
+    .capability h3 { font-size:15px; }
+    .capability span { font-size:10px; color:#9fb79f; font-variant-numeric:tabular-nums; }
+    .capability p { font-size:12px; color:#b7c8bc; line-height:1.95; }
+    .scenarios-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:0 36px; }
+    .scenario { display:grid; grid-template-columns:36px 1fr; gap:14px; border-top:1px solid var(--line); padding:26px 0; }
+    .scenario-num { color:#78917a; font-size:11px; font-weight:650; padding-top:3px; }
+    .scenario h3 { font-size:15px; }
+    .scenario p { color:var(--muted); font-size:12px; margin-top:8px; line-height:1.9; }
+    .workflow { border:1px solid var(--line); border-radius:15px; background:#edf2e7; padding:37px; margin-top:34px; display:grid; grid-template-columns:1fr 1.8fr; gap:36px; align-items:center; }
+    .workflow h3 { font-size:20px; letter-spacing:-.5px; }
+    .workflow p { color:var(--muted); font-size:12px; margin-top:9px; }
+    .workflow-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .workflow-step { border-top:2px solid #b4c8a0; padding-top:12px; }
+    .workflow-step strong { font-size:12px; display:block; }
+    .workflow-step small { font-size:10px; color:var(--muted); display:block; margin-top:4px; }
+    footer { padding:29px 0 33px; border-top:1px solid var(--line); }
+    .footer-main { display:flex; justify-content:space-between; align-items:center; gap:24px; }
+    .footer-title { font-size:13px; font-weight:750; }
+    .footer-note { font-size:11px; color:var(--muted); max-width:490px; line-height:1.8; }
+    @media (max-width:960px) {
+      .hero { gap:36px; padding-top:65px; }
+      h1 { font-size:42px; letter-spacing:-1.8px; }
+      .task-card { padding:23px; }
+      .feature-grid { grid-template-columns:repeat(2,1fr); }
+      .capability-grid { gap:21px; }
+      .workflow { grid-template-columns:1fr; gap:24px; }
+    }
+    @media (max-width:720px) {
+      .wrap { width:calc(100% - 40px); }
+      .header-inner { min-height:70px; gap:14px; }
+      .brand { font-size:14px; gap:8px; }
+      .brand-mark { width:28px; height:28px; border-radius:8px; }
+      nav { font-size:11px; gap:15px; }
+      .hero { grid-template-columns:1fr; gap:35px; padding:48px 0 41px; }
+      h1 { font-size:40px; line-height:1.35; letter-spacing:-1.7px; }
+      .hero-copy { font-size:14px; margin-top:20px; }
+      .hero-actions { margin-top:25px; }
+      .scope { margin-top:17px; }
+      .task-card { padding:24px; }
+      .pillars { grid-template-columns:repeat(2,1fr); gap:20px 0; padding:22px 0; }
+      .pillar { justify-content:flex-start; padding-left:14px; font-size:11px; }
+      .pillar:nth-child(2) { border-right:0; }
+      section { padding:59px 0; }
+      .scale { padding:29px 0 0; }
+      .scale-heading { align-items:flex-start; flex-direction:column; gap:4px; margin-bottom:13px; }
+      .scale-card { padding:18px 12px; }
+      .scale-number { font-size:25px; letter-spacing:-1px; }
+      .scale-label { font-size:10px; margin-top:7px; }
+      .scale-note { font-size:9px; }
+      .section-top { flex-direction:column; align-items:flex-start; gap:15px; margin-bottom:26px; }
+      .section-index { margin-bottom:10px; font-size:10px; }
+      h2 { font-size:26px; }
+      .section-intro { max-width:none; font-size:12px; }
+      .feature-grid { gap:12px; }
+      .feature-card { padding:22px 17px; }
+      .feature-card h3 { font-size:14px; }
+      .feature-card p { font-size:11px; margin-top:10px; }
+      .icon { margin-bottom:18px; }
+      .capabilities { padding:51px 0; }
+      .capability-grid { grid-template-columns:repeat(2,1fr); gap:26px 20px; }
+      .capability p { font-size:11px; }
+      .scenarios-grid { grid-template-columns:1fr; }
+      .scenario { padding:23px 0; gap:10px; grid-template-columns:30px 1fr; }
+      .workflow { padding:24px 21px; margin-top:21px; }
+      .workflow-steps { grid-template-columns:repeat(2,1fr); gap:23px 17px; }
+      .footer-main { flex-direction:column; align-items:flex-start; gap:12px; }
+    }
+    @media (max-width:370px) {
+      .wrap { width:calc(100% - 32px); }
+      .brand { font-size:12px; }
+      nav { gap:11px; font-size:10px; }
+      h1 { font-size:35px; }
+      .feature-grid { grid-template-columns:1fr; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .button:hover { transform:none; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="AI Agent 工作助手，回到顶部">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>AI Agent 工作助手</span>
+      </a>
+      <nav aria-label="页面导航"><a href="#scale">用户规模</a><a href="#highlights">产品亮点</a><a href="#scenarios">应用场景</a></nav>
+    </div>
+  </header>
+  <main id="top">
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">PERSONAL AGENT / 产品概览</div>
+          <h1>让一个目标，<br>成为<span>可执行的工作。</span></h1>
+          <p class="hero-copy">面向办公场景的端云协同 AI Agent 助手，通过 MCP、Skill 与定时任务，将自然语言需求转化为可复用的办公工作流。</p>
+          <div class="hero-actions"><a class="button primary" href="#scenarios">查看应用场景 <span aria-hidden="true">↗</span></a><a class="button" href="#capabilities">了解核心能力</a></div>
+          <p class="scope">桌面与移动端协作 · 自然语言交互 · 多格式结果交付</p>
+        </div>
+        <aside class="task-card" aria-label="工作流示意">
+          <div class="task-header"><div class="task-title"><span class="dot" aria-hidden="true"></span>一项任务，逐步完成</div><span class="badge">示意任务</span></div>
+          <p class="task-question">“每周汇总行业资讯，提炼关键变化，整理成一份报告。”</p>
+          <ol class="task-steps">
+            <li class="task-step"><span class="step-mark" aria-hidden="true">01</span><div><strong>理解目标</strong><small>明确关注主题、执行频次与输出形式</small></div></li>
+            <li class="task-step"><span class="step-mark" aria-hidden="true">02</span><div><strong>组织信息</strong><small>收集相关资料，提炼要点与变化</small></div></li>
+            <li class="task-step"><span class="step-mark" aria-hidden="true">03</span><div><strong>生成结果</strong><small>形成结构化内容，输出可阅读的报告</small></div></li>
+            <li class="task-step"><span class="step-mark" aria-hidden="true">04</span><div><strong>按计划运行</strong><small>把重复工作编排为定时任务</small></div></li>
+          </ol>
+          <div class="task-bottom"><span>目标 → 规划 → 执行 → 结果</span><span class="output-tag">可复用工作流</span></div>
+        </aside>
+      </div>
+      <div class="pillars" aria-label="产品关键词"><div class="pillar"><span>01</span>个人代理</div><div class="pillar"><span>02</span>工具执行</div><div class="pillar"><span>03</span>技能扩展</div><div class="pillar"><span>04</span>定时任务</div></div>
+      <section class="scale" id="scale" aria-labelledby="scale-title">
+        <div class="scale-heading"><h2 id="scale-title">产品规模</h2><p class="scale-date">单产品口径 · 截至 2026 年 11 月 18 日</p></div>
+        <div class="scale-grid">
+          <div class="scale-card"><div class="scale-number">6,000+</div><div class="scale-label">累计用户</div></div>
+          <div class="scale-card"><div class="scale-number">2,000+</div><div class="scale-label">当日日活用户（DAU）</div></div>
+          <div class="scale-card"><div class="scale-number">300+</div><div class="scale-label">连续一周每日新增用户</div></div>
+        </div>
+        <p class="scale-note">DAU 为 2026 年 11 月 18 日当日指标；新增用户为连续一周观察口径。公开展示值已按量级整理。</p>
+      </section>
+      <section id="highlights" aria-labelledby="highlights-title">
+        <div class="section-top"><div><div class="section-index">01 / 产品亮点</div><h2 id="highlights-title">围绕目标，组织日常工作。</h2></div><p class="section-intro">将自然语言交互、任务执行和办公协作连接起来，让常用能力进入日常工作流程。</p></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8l3 4v11H5V8zM8 4v5h8V4M9 14h6M9 17h4"/></svg></div><h3>专属个人代理</h3><p>通过 MCP 连接外部工具，通过 Skill 封装任务能力，结合定时任务沉淀个人工作流。</p></article>
+          <article class="feature-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5M7 9l2 2 4-4"/></svg></div><h3>桌面智能体能力</h3><p>处理本机文件、操作浏览器、调度工具与业务系统，辅助完成多步骤任务。</p></article>
+          <article class="feature-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-3v10l-6-3M7 10h4M7 14h3"/></svg></div><h3>会议协作</h3><p>结合音视频互动与 AI 纪要，辅助记录会议内容、整理结论与后续事项。</p></article>
+          <article class="feature-card"><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5c-4-3-9-2-9-2v15s5-1 9 2c4-3 9-2 9-2V3s-5-1-9 2zM12 5v15M6 7h3M6 11h3M15 7h3M15 11h3"/></svg></div><h3>个性化知识</h3><p>连接并沉淀个人知识与工作经验，为理解需求和处理任务提供上下文。</p></article>
+        </div>
+      </section>
+    </div>
+    <section class="capabilities" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="wrap">
+        <div class="section-top"><div><div class="section-index">02 / 核心能力</div><h2 id="capabilities-title">理解需求，并组织行动。</h2></div><p class="section-intro">从任务信息到执行结果，连接感知、决策、工具和交互。</p></div>
+        <div class="capability-grid">
+          <article class="capability"><div class="capability-label"><h3>感知与理解</h3><span>PERCEPTION</span></div><p>结合文字、图像等任务信息，理解用户当前的需求与上下文。</p></article>
+          <article class="capability"><div class="capability-label"><h3>记忆与决策</h3><span>PLANNING</span></div><p>围绕目标组织知识与步骤，形成可执行的任务方案。</p></article>
+          <article class="capability"><div class="capability-label"><h3>协同与执行</h3><span>EXECUTION</span></div><p>按任务需要调度工具与系统，连接多步骤工作流程。</p></article>
+          <article class="capability"><div class="capability-label"><h3>多端交互</h3><span>INTERACTION</span></div><p>支持多轮对话、多格式输出与多端协作，承接提醒和结果。</p></article>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <section id="scenarios" aria-labelledby="scenarios-title">
+        <div class="section-top"><div><div class="section-index">03 / 应用场景</div><h2 id="scenarios-title">把能力，放进真实的工作。</h2></div><p class="section-intro">面向信息获取、内容生产、任务安排和团队协作等常见办公场景。</p></div>
+        <div class="scenarios-grid">
+          <article class="scenario"><span class="scenario-num" aria-hidden="true">01</span><div><h3>资讯收集与总结</h3><p>收集行业动态，提炼关键信息，并按设定节奏整理更新。</p></div></article>
+          <article class="scenario"><span class="scenario-num" aria-hidden="true">02</span><div><h3>业务流程辅助</h3><p>结合业务规则、数据与工具，辅助执行任务并生成报告。</p></div></article>
+          <article class="scenario"><span class="scenario-num" aria-hidden="true">03</span><div><h3>多格式内容生成</h3><p>围绕任务需要，辅助生成图片、演示文稿、网页和交互式内容。</p></div></article>
+          <article class="scenario"><span class="scenario-num" aria-hidden="true">04</span><div><h3>桌面与移动端联动</h3><p>桌面端承接复杂任务，移动端承接提醒与结果，连接不同使用场景。</p></div></article>
+          <article class="scenario"><span class="scenario-num" aria-hidden="true">05</span><div><h3>会议内容整理</h3><p>结合会议互动与 AI 纪要，整理讨论要点、结论和待办事项。</p></div></article>
+          <article class="scenario"><span class="scenario-num" aria-hidden="true">06</span><div><h3>领域专家协作</h3><p>按任务需要调用专项能力，辅助讨论方案、分析问题和整理建议。</p></div></article>
+          <article class="scenario"><span class="scenario-num" aria-hidden="true">07</span><div><h3>团队日程管理</h3><p>汇总会议与重点事项，辅助日程安排、冲突提醒和协同推进。</p></div></article>
+          <article class="scenario"><span class="scenario-num" aria-hidden="true">08</span><div><h3>定时任务编排</h3><p>预设任务指令与执行时间，将高频、重复的工作组织成可复用流程。</p></div></article>
+        </div>
+        <div class="workflow"><div><h3>从一次需求，到可复用的流程。</h3><p>保留工作方法，让下一次任务更容易开始。</p></div><div class="workflow-steps"><div class="workflow-step"><strong>表达目标</strong><small>说明需要什么</small></div><div class="workflow-step"><strong>规划步骤</strong><small>组织任务过程</small></div><div class="workflow-step"><strong>调用能力</strong><small>调度工具执行</small></div><div class="workflow-step"><strong>沉淀流程</strong><small>复用技能与任务</small></div></div></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap footer-main"><div class="footer-title">AI Agent 工作助手 <span style="font-weight:400;color:var(--muted)">/ 产品介绍</span></div><p class="footer-note">本页为经匿名化整理的产品能力介绍。文中的任务卡片为工作流示意，页面仅用于介绍产品，不提供登录或下载服务。</p></div></footer>
+</body>
+</html>
